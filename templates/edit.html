@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Buyer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Edit Buyer Details</h1>
+</header>
+
+<main>
+    <section class="form-section">
+        <form method="POST">
+
+            <input name="company" value="{{ buyer.Company }}" required>
+
+            <input name="contact" value="{{ buyer['Contact Person'] }}" required>
+
+            <select name="buyer_type">
+                <option value="{{ buyer['Buyer Type'] }}" selected>
+                    {{ buyer['Buyer Type'] }}
+                </option>
+                <option>Importer</option>
+                <option>Wholesaler</option>
+                <option>Retailer</option>
+                <option>Distributor</option>
+                <option>Other</option>
+            </select>
+
+            <input name="country" value="{{ buyer.Country }}" required>
+
+            <input name="city" value="{{ buyer.City }}" required>
+
+            <input name="email" type="email" value="{{ buyer.Email }}" required>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+    </section>
+</main>
+
+</body>
+</html>

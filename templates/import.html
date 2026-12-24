@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Import Buyers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Import Buyer Records</h1>
+    <p>Upload your buyer information using a CSV file</p>
+</header>
+
+<main>
+    <section class="form-section">
+
+        <h2>Upload CSV File</h2>
+
+        <form action="/import" method="POST" enctype="multipart/form-data">
+
+            <input type="file" name="file" accept=".csv" required>
+
+            <button type="submit">Import Buyers</button>
+
+        </form>
+
+        <p>{{ message }}</p>
+
+        <p>
+            Required CSV columns:
+            Company, Contact Person, Buyer Type, Country, City, Email
+        </p>
+
+        <br>
+
+        <a href="/">Back to Dashboard</a>
+
+    </section>
+</main>
+
+</body>
+</html>

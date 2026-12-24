@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Marketing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Email Marketing</h1>
+    <p>Prepare product introduction emails for buyers</p>
+</header>
+
+<main>
+    <section class="form-section">
+        <h2>Product Introduction Email</h2>
+
+        <form id="emailForm">
+            <input type="text" id="company" placeholder="Buyer Company Name" required>
+
+            <input type="email" id="email" placeholder="Buyer Email" required>
+
+            <input type="text" id="product" value="Handcrafted Singing Bowls" required>
+
+            <button type="submit">Generate Email</button>
+        </form>
+
+        <h2>Generated Email</h2>
+        <textarea id="result" rows="12" readonly></textarea>
+
+        <button type="button" onclick="copyEmail()">Copy Email</button>
+    </section>
+
+    <p><a href="/">Back to Dashboard</a></p>
+</main>
+
+<script>
+document.getElementById("emailForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let company = document.getElementById("company").value;
+    let email = document.getElementById("email").value;
+    let product = document.getElementById("product").value;
+
+    let message =
+`To: ${email}
+Subject: Product Introduction - ${product}
+
+Dear ${company} Team,
+
+Greetings!
+
+We are pleased to introduce our handcrafted singing bowls, suitable for home decor, wellness spaces and gifting.
+
+We would be happy to share our product catalogue and discuss potential business opportunities.
+
+Please let us know if you would be interested in learning more.
+
+Best Regards,
+Export Sales Team`;
+
+    document.getElementById("result").value = message;
+});
+
+function copyEmail() {
+    let result = document.getElementById("result");
+    result.select();
+    document.execCommand("copy");
+    alert("Email copied successfully!");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Export Buyer Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Export Buyer Discovery</h1>
+        <p>Manage and discover international buyers</p>
+    </header>
+
+    <p style="padding: 15px 5%;">
+        <a href="/marketing">Open Email Marketing</a>
+        <a href="/import">Import Buyers from CSV</a>
+    </p>
+
+    <main>
+
+        <!-- Dashboard Statistics -->
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Buyers</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Valid Emails</h3>
+                <p>{{ valid }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Companies</h3>
+                <p>{{ companies }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Countries</h3>
+                <p>{{ countries }}</p>
+            </div>
+
+        </section>
+
+
+        <!-- Add New Buyer -->
+        <section class="form-section">
+
+            <h2>Add New Buyer</h2>
+
+            <form action="/add" method="POST">
+
+                <input type="text" name="company"
+                    placeholder="Company Name" required>
+
+                <input type="text" name="contact"
+                    placeholder="Contact Person" required>
+
+                <select name="buyer_type" required>
+                    <option value="">Select Buyer Type</option>
+                    <option>Importer</option>
+                    <option>Wholesaler</option>
+                    <option>Retailer</option>
+                    <option>Distributor</option>
+                    <option>Other</option>
+                </select>
+
+                <input type="text" name="country"
+                    placeholder="Country" required>
+
+                <input type="text" name="city"
+                    placeholder="City" required>
+
+                <input type="email" name="email"
+                    placeholder="Email Address" required>
+
+                <button type="submit">Add Buyer</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Buyer Category Analysis -->
+        
+<section class="table-section">
+
+    <h2>Buyer Category Analysis</h2>
+
+    {% for category, count in category_counts.items() %}
+
+    <div class="category-row">
+
+        <p>{{ category }} ({{ count }})</p>
+
+        <div class="bar-background">
+            <div class="bar"
+                 data-width="{{ (count / total * 100) if total else 0 }}">
+            </div>
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <p>No buyer data available yet.</p>
+
+    {% endfor %}
+
+</section>
+
+
+        <!-- Buyer Records -->
+        <section class="table-section">
+
+            <h2>Buyer Records</h2>
+
+            <a href="/download">
+                <button type="button">Download Buyer Data (CSV)</button>
+            </a>
+
+            <br><br>
+
+            <input type="text" id="search"
+                placeholder="Search buyers...">
+
+            <table id="buyerTable">
+
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Contact</th>
+                        <th>Buyer Type</th>
+                        <th>Country</th>
+                        <th>City</th>
+                        <th>Email</th>
+                        <th>Email Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for buyer in buyers %}
+
+                    <tr>
+                        <td>{{ buyer.Company }}</td>
+
+                        <td>{{ buyer['Contact Person'] }}</td>
+
+                        <td>{{ buyer['Buyer Type'] }}</td>
+
+                        <td>{{ buyer.Country }}</td>
+
+                        <td>{{ buyer.City }}</td>
+
+                        <td>{{ buyer.Email }}</td>
+
+                        <td>{{ buyer['Email Status'] }}</td>
+
+                        <td>
+                            <a href="/edit/{{ buyer.Email }}">Edit</a>
+
+                            |
+
+                            <a href="/delete/{{ buyer.Email }}"
+                               onclick="return confirm('Are you sure you want to delete this buyer?')">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+
+    <!-- Buyer Search -->
+    <script>
+
+        const search = document.getElementById("search");
+
+        search.addEventListener("keyup", function () {
+
+            let value = search.value.toLowerCase();
+
+            let rows = document.querySelectorAll(
+                "#buyerTable tbody tr"
+            );
+
+            rows.forEach(function (row) {
+
+                row.style.display =
+                    row.innerText.toLowerCase().includes(value)
+                    ? ""
+                    : "none";
+
+            });
+
+        });
+        document.querySelectorAll(".bar").forEach(function(bar) {
+    bar.style.width = bar.dataset.width + "%";
+});
+    </script>
+
+</body>
+</html>
